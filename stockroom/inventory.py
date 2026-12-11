@@ -21,4 +21,4 @@ class Inventory:
     def reserve_many(inventory, sku, orders, workers=8):
         """Place orders one-unit reservations for sku in parallel. Returns how many succeeded."""
         with ThreadPoolExecutor(max_workers=workers) as pool:
-        return sum(pool.map(lambda _: inventory.reserve(sku), range(orders)))
+            return sum(pool.map(lambda _: inventory.reserve(sku), range(orders)))
