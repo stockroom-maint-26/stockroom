@@ -18,7 +18,7 @@ class Inventory:
         self.ledger.append((reservation_id, sku, qty))
         self._stock[sku] = self.available(sku) - qty
         return True
-    def reserve_many(inventory, sku, orders, workers=8):
-        """Place orders one-unit reservations for sku in parallel. Returns how many succeeded."""
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            return sum(pool.map(lambda _: inventory.reserve(sku), range(orders)))
+def reserve_many(inventory, sku, orders, workers=8):
+    """Place orders one-unit reservations for sku in parallel. Returns how many succeeded."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return sum(pool.map(lambda _: inventory.reserve(sku), range(orders)))
