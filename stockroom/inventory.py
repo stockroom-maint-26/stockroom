@@ -3,7 +3,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 
 class Inventory:
-def init(self, stock):
+def __init__(self, stock):
 self._stock = dict(stock)
 self.ledger = []
 
